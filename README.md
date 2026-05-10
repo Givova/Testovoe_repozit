@@ -29,11 +29,6 @@
 git checkout with-front
 ```
 
-Если ветка в репозитории будет называться `with-frontend`, используйте:
-
-```bash
-git checkout with-frontend
-```
 
 В этой ветке дополнительно поднимается контейнер `frontend-testovoe`. UI-панель доступна по адресу:
 
@@ -218,5 +213,7 @@ npm run build:frontend
 ```
 
 ## Пример Работы
+Пример работы бота в телеграмм:
+<img width="619" height="835" alt="image" src="https://github.com/user-attachments/assets/f16c30a9-a2a9-4148-8cde-d829c0db30cd" />
 
 
