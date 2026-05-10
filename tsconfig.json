@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "declaration": false,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "incremental": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "skipLibCheck": true,
+    "types": ["node", "jest"],
+    "paths": {
+      "@app/common": ["./libs/common/src"],
+      "@app/rabbitmq": ["./libs/rabbitmq/src"],
+      "@app/telegram": ["./libs/telegram/src"],
+      "@app/idempotency": ["./libs/idempotency/src"]
+    }
+  }
+}
