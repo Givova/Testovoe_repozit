@@ -172,5 +172,8 @@ npm run build
 ```
 
 ## Пример Работы
+Пример работы бота в телеграмме:
+
+<img width="619" height="835" alt="image" src="https://github.com/user-attachments/assets/e64a1efe-4c99-48a4-9b5f-090ffc5ac033" />
 
 <!-- Скриншоты будут добавлены позже. -->
