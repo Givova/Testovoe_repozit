@@ -9,6 +9,16 @@ async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(ProducerAppModule);
   const config = app.get(ConfigService);
 
+  const allowedOrigins = config
+    .get<string>('FRONTEND_ORIGIN', 'http://localhost:8080,http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  app.enableCors({
+    origin: allowedOrigins,
+  });
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

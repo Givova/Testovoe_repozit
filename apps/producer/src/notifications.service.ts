@@ -9,6 +9,14 @@ import { CreateNotificationDto } from './dto/create-notification.dto';
 
 @Injectable()
 export class NotificationsService {
+  private readonly stats = {
+    queued: 0,
+    failed: 0,
+    lastEventId: null as string | null,
+    lastQueuedAt: null as string | null,
+    startedAt: new Date().toISOString(),
+  };
+
   constructor(private readonly publisher: RabbitPublisher) {}
 
   async queueNotification(dto: CreateNotificationDto): Promise<{ eventId: string; status: 'queued' }> {
@@ -26,11 +34,24 @@ export class NotificationsService {
       },
     };
 
-    await this.publisher.publishJson(event);
+    try {
+      await this.publisher.publishJson(event);
+    } catch (error) {
+      this.stats.failed += 1;
+      throw error;
+    }
+
+    this.stats.queued += 1;
+    this.stats.lastEventId = event.eventId;
+    this.stats.lastQueuedAt = event.occurredAt;
 
     return {
       eventId: event.eventId,
       status: 'queued',
     };
+  }
+
+  getStats(): typeof this.stats {
+    return this.stats;
   }
 }

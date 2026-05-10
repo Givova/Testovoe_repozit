@@ -3,7 +3,9 @@
 ## Стек
 
 - Nest.js
+- React
 - TypeScript
+- Vite
 - RabbitMQ
 - Redis
 - Telegram Bot API
@@ -18,6 +20,28 @@
 - class-transformer
 
 ## Запуск Через Docker
+
+### Запуск с UI-панелью
+
+Для проверки проекта через React UI-панель нужно развернуть проект из frontend-ветки.
+
+```bash
+git checkout with-front
+```
+
+Если ветка в репозитории будет называться `with-frontend`, используйте:
+
+```bash
+git checkout with-frontend
+```
+
+В этой ветке дополнительно поднимается контейнер `frontend-testovoe`. UI-панель доступна по адресу:
+
+```text
+http://localhost:8080
+```
+
+Через неё можно отправить сообщение в Telegram, увидеть результат постановки события в очередь, посмотреть метрики Producer и перейти к Swagger или RabbitMQ UI.
 
 1. Установить зависимости:
 
@@ -66,6 +90,7 @@ docker ps
 
 ```text
 producer-testovoe
+frontend-testovoe
 consumer-testovoe
 rabbitmq-testovoe
 redis-testovoe
@@ -80,6 +105,7 @@ docker compose down
 ## Порты И Сервисы
 
 - Producer API: `http://localhost:3000`
+- Frontend: `http://localhost:8080`
 - Swagger: `http://localhost:3000/api/docs`
 - RabbitMQ Management UI: `http://localhost:15673`
 - RabbitMQ AMQP: `localhost:5673`
@@ -95,6 +121,7 @@ password: guest
 Контейнеры:
 
 - `producer-testovoe` - HTTP API для публикации событий.
+- `frontend-testovoe` - React-страница для отправки уведомлений и просмотра процесса.
 - `consumer-testovoe` - воркер, который читает очередь и отправляет уведомления в Telegram.
 - `rabbitmq-testovoe` - брокер сообщений.
 - `redis-testovoe` - хранилище обработанных `eventId`.
@@ -141,6 +168,24 @@ curl -X POST http://localhost:3000/notifications \
 
 `status: "queued"` означает, что Producer успешно принял запрос и поставил событие в RabbitMQ. Отправка в Telegram выполняется отдельно в Consumer.
 
+Получение простых метрик Producer:
+
+```bash
+curl http://localhost:3000/notifications/stats
+```
+
+Пример ответа:
+
+```json
+{
+  "queued": 5,
+  "failed": 0,
+  "lastEventId": "5f4f4dbb-21d0-44d4-bd4a-87dd39da3a92",
+  "lastQueuedAt": "2026-05-10T19:00:00.000Z",
+  "startedAt": "2026-05-10T18:30:00.000Z"
+}
+```
+
 Пример ошибки валидации:
 
 ```json
@@ -169,8 +214,9 @@ npm run test:e2e
 
 ```bash
 npm run build
+npm run build:frontend
 ```
 
 ## Пример Работы
 
-<!-- Скриншоты будут добавлены позже. -->
+
